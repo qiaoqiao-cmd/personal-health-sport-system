@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人健康数据分析与运动建议系统</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+<header><div><span class="brand">健康管家</span><span class="sub">个人健康数据分析与运动建议系统</span></div><span class="tag">健康 · 运动 · 数据</span></header>
+<main>
+<section class="welcome"><div><p class="eyebrow">PERSONAL WELLNESS DASHBOARD</p><h1>让健康变化<br><em>看得见、管得住</em></h1><p>记录每日活动，了解身体趋势，获得循序渐进的运动建议。</p></div><div class="hero-mark">♥</div></section>
+<section class="stats">
+ <article><small>最近记录体重</small><strong id="weight">--</strong><span>kg</span></article>
+ <article><small>近 7 条平均步数</small><strong id="steps">--</strong><span>步/天</span></article>
+ <article><small>近 7 条平均运动时长</small><strong id="minutes">--</strong><span>分钟/天</span></article>
+ <article><small>当前 BMI</small><strong id="bmi">--</strong><span>参考值</span></article>
+</section>
+<section class="grid">
+ <article class="panel"><div class="panel-head"><div><small>HEALTH TREND</small><h2>健康数据趋势</h2></div></div><div id="trend" class="chart"></div></article>
+ <article class="panel"><div class="panel-head"><div><small>DAILY INPUT</small><h2>添加健康记录</h2></div></div>
+ <form id="recordForm">
+  <label>记录日期<input name="record_date" type="date" required></label>
+  <div class="two"><label>身高（cm）<input name="height" type="number" min="1" step="0.1" placeholder="例如 170"></label><label>体重（kg）<input name="weight" type="number" min="1" step="0.1" required placeholder="例如 65"></label></div>
+  <div class="two"><label>步数（步）<input name="steps" type="number" min="0" required placeholder="例如 8000"></label><label>运动时长（分钟）<input name="exercise_minutes" type="number" min="0" required placeholder="例如 40"></label></div>
+  <label>运动消耗热量（千卡）<input name="calories" type="number" min="0" step="0.1" required placeholder="例如 280"></label>
+  <button type="submit">保存健康记录</button><p id="formMsg" class="message"></p>
+ </form></article>
+</section>
+<section class="panel advice"><div class="panel-head"><div><small>SMART SUGGESTIONS</small><h2>今日运动建议</h2></div><span class="pill">规则分析</span></div><ul id="tips"><li>正在分析数据…</li></ul></section>
+<section class="panel"><div class="panel-head"><div><small>RECENT ACTIVITY</small><h2>历史记录</h2></div></div><div class="table-wrap"><table><thead><tr><th>日期</th><th>体重</th><th>步数</th><th>运动时长</th><th>消耗热量</th></tr></thead><tbody id="history"></tbody></table></div></section>
+<footer>个人健康数据分析与运动建议系统 · 演示版本<br>数据仅用于个人健康管理参考，请勿替代专业医疗意见。</footer>
+</main><script src="/static/js/app.js"></script></body></html>
